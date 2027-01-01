@@ -75,14 +75,15 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 16px; }
   #inicio.largo p { line-height: 1.6; }
 }
 
-/* Tira: manda la altura, salvo si la foto taparía a la vecina, que siempre asoma al menos 24 px */
+/* Tira: manda la altura, salvo si la foto taparía a la vecina, que siempre asoma al menos 24 px.
+   En ese caso, verticales y horizontales ocupan la misma superficie (--k, calculado en construir.py) */
 #serie { height: 100cqh; }
 #tira { position: relative; height: calc(100% - var(--barra)); display: flex; align-items: center; gap: var(--hueco);
   overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .tope { flex: none; width: 50vw; }
 #final { flex: none; width: max(50vw, 260px); color: var(--suave); }
 .foto { --r: calc(var(--w) / var(--h)); flex: none; padding: 0; scroll-snap-align: center; scroll-snap-stop: always;
-  width: min(var(--alto) * var(--r), 100vw - 2 * (var(--hueco) + 24px)); aspect-ratio: var(--w) / var(--h); background: #eceae6; }
+  width: min(var(--alto) * var(--r), (100vw - 2 * (var(--hueco) + 24px)) * var(--k, 1)); aspect-ratio: var(--w) / var(--h); background: #eceae6; }
 .foto img { display: block; width: 100%; height: 100%; }
 #barra { height: var(--barra); display: flex; justify-content: center; align-items: center; gap: 4px; color: var(--suave); font-size: 15px; }
 #cuenta { min-width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
